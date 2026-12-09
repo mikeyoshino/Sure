@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Sure.Mobile</RootNamespace>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <MauiXamlInflator>SourceGen</MauiXamlInflator>
+    <ApplicationTitle>Sure</ApplicationTitle>
+    <ApplicationId>com.sure.development</ApplicationId>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <SupportedOSPlatformVersion>23.0</SupportedOSPlatformVersion>
+    <SureDevCertPinFile Condition="'$(SureDevCertPinFile)' == ''">$(MSBuildProjectDirectory)\Resources\Raw\dev-cert.sha256</SureDevCertPinFile>
+    <EmbedAssembliesIntoApk Condition="'$(Configuration)' == 'Debug' and '$(TargetFramework)' == 'net10.0-android'">true</EmbedAssembliesIntoApk>
+  </PropertyGroup>
+  <Target Name="VerifyAndroidDevCertificatePin"
+          BeforeTargets="PrepareForBuild"
+          Condition="'$(Configuration)' == 'Debug' and '$(TargetFramework)' == 'net10.0-android'">
+    <Error Condition="!Exists('$(SureDevCertPinFile)')"
+           Text="Sure Android Debug requires Resources\Raw\dev-cert.sha256. From the repository root, run .\scripts\generate-android-dev-cert-pin.ps1 to package the current localhost:7285 public certificate fingerprint; then rebuild. Never commit the generated file." />
+  </Target>
+  <ItemGroup>
+    <MauiImage Include="Resources\Images\*.svg" />
+    <MauiImage Update="Resources\Images\icon_package_filter.svg" BaseSize="16,16" />
+    <MauiImage Update="Resources\Images\icon_package_filter_selected.svg" BaseSize="16,16" />
+    <MauiImage Update="Resources\Images\icon_gamepad_filter.svg" BaseSize="16,16" />
+    <MauiImage Update="Resources\Images\icon_gamepad_filter_selected.svg" BaseSize="16,16" />
+    <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#3629B7" />
+    <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#3629B7" BaseSize="128,128" />
+    <MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.20" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Sure.Mobile.Core\Sure.Mobile.Core.csproj" />
+  </ItemGroup>
+</Project>

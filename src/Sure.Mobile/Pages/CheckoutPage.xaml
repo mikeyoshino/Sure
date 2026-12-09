@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Sure.Mobile.Controls"
+             x:Class="Sure.Mobile.Pages.CheckoutPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="White" Title="ยืนยันการซื้อ">
+    <ContentPage.Resources>
+        <Style x:Key="RecipientFrame" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="Stroke" Value="#DAD6E5" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 9" />
+            <Setter Property="Padding" Value="9,0" />
+        </Style>
+    </ContentPage.Resources>
+    <Grid RowDefinitions="Auto,*">
+        <Grid Padding="22,6" ColumnDefinitions="42,*" MinimumHeightRequest="52">
+            <ImageButton Source="icon_back_ink.png" Padding="8" BackgroundColor="Transparent"
+                         Clicked="OnBackClicked" SemanticProperties.Description="ย้อนกลับ" />
+            <Label Grid.Column="1" Text="ชำระเงิน" FontSize="20" FontFamily="GoogleSansSureSemibold"
+                   TextColor="{StaticResource Primary}" VerticalOptions="Center" />
+        </Grid>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="22,6,22,30" Spacing="10">
+                <Label x:Name="DevBanner" Text="[DEV TEST DATA, not real money]"
+                       TextColor="{StaticResource Error}" FontAttributes="Bold"
+                       FontSize="12" IsVisible="False" />
+                <ActivityIndicator x:Name="Loading" IsVisible="False"
+                                   SemanticProperties.Description="กำลังโหลดใบเสนอราคา" />
+                <Label x:Name="Message" TextColor="{StaticResource Error}" FontSize="13"
+                       AutomationId="checkoutMessage" />
+                <Button x:Name="ReloadButton" Text="โหลดใบเสนอราคาอีกครั้ง"
+                       Style="{StaticResource SecondaryButtonStyle}" IsVisible="False"
+                        Clicked="OnReloadClicked" />
+                <Button x:Name="OrdersButton" Text="ตรวจรายการที่ซื้อก่อนดำเนินการต่อ"
+                        Style="{StaticResource SecondaryButtonStyle}" IsVisible="False"
+                        Clicked="OnOrdersClicked" />
+                <VerticalStackLayout x:Name="CheckoutForm" IsVisible="False" Spacing="0">
+                    <Grid x:Name="ProductSummary" ColumnDefinitions="76,*,Auto"
+                         ColumnSpacing="12" Padding="0,0,0,16">
+                       <Border x:Name="PhysicalPhoto" StrokeThickness="0" StrokeShape="RoundRectangle 8"
+                               BackgroundColor="#F4F2FA" WidthRequest="76" HeightRequest="86">
+                           <VerticalStackLayout x:Name="Photos" />
+                       </Border>
+                       <Border x:Name="DigitalProductIcon" IsVisible="False"
+                               StrokeThickness="0" StrokeShape="RoundRectangle 8"
+                               BackgroundColor="{StaticResource SoftIndigo}"
+                               WidthRequest="76" HeightRequest="86">
+                           <Image Source="icon_gamepad_buyer.png" WidthRequest="28" HeightRequest="28"
+                                  HorizontalOptions="Center" VerticalOptions="Center"
+                                  SemanticProperties.Description="สินค้าดิจิทัล" />
+                       </Border>
+                       <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
+                           <Label x:Name="ProductLabel" FontSize="14" FontFamily="GoogleSansSureSemibold" />
+                           <Label x:Name="ProductDetailsLabel" Style="{StaticResource SubtitleStyle}"
+                                  FontSize="12" />
+                       </VerticalStackLayout>
+                       <Button Grid.Column="2" Text="ดูสินค้า" Clicked="OnBackClicked"
+                               Style="{StaticResource TextButtonStyle}" FontSize="12"
+                               Padding="2,0" VerticalOptions="Center"
+                               SemanticProperties.Hint="กลับไปดูรายละเอียดสินค้าก่อนสั่งซื้อ" />
+                    </Grid>
+                    <BoxView HeightRequest="1" BackgroundColor="#F0EDF6" />
+                    <VerticalStackLayout x:Name="DefectSummary" Spacing="4" Padding="0,13,0,18">
+                       <Label x:Name="DefectHeading" Text="ตำหนิที่แจ้ง"
+                              FontSize="12" FontFamily="GoogleSansSureSemibold"
+                              TextColor="#AB3258" />
+                       <Label x:Name="DefectsLabel" FontSize="12" TextColor="#625968" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="RecipientFields" Spacing="7" Padding="0,17,0,19">
+                       <Label Text="จัดส่งถึง" FontSize="15" FontFamily="GoogleSansSureSemibold"
+                              Margin="0,0,0,2" />
+                       <Label Text="ชื่อผู้รับ" Style="{StaticResource SubtitleStyle}" FontSize="12" />
+                       <Border Style="{StaticResource RecipientFrame}">
+                           <controls:SureFlatEntry x:Name="NameEntry" Placeholder="ชื่อและนามสกุล" FontSize="15"
+                                   AutomationId="recipientName" />
+                       </Border>
+                       <Label Text="เบอร์โทร" Style="{StaticResource SubtitleStyle}" FontSize="12" />
+                       <Border Style="{StaticResource RecipientFrame}">
+                           <controls:SureFlatEntry x:Name="PhoneEntry" Placeholder="+66812345678" Keyboard="Telephone"
+                                   FontSize="15" AutomationId="recipientPhone" />
+                       </Border>
+                       <Label Text="ที่อยู่" Style="{StaticResource SubtitleStyle}" FontSize="12" />
+                       <Border Style="{StaticResource RecipientFrame}">
+                           <Editor x:Name="AddressEntry" Placeholder="บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์"
+                                   HeightRequest="74" FontSize="15" AutomationId="recipientAddress" />
+                       </Border>
+                    </VerticalStackLayout>
+                    <Border x:Name="DigitalDeliveryPanel" IsVisible="False"
+                           StrokeThickness="0" StrokeShape="RoundRectangle 12"
+                           BackgroundColor="#F7F4FD" Padding="18,19" Margin="0,10,0,19">
+                       <VerticalStackLayout Spacing="7">
+                           <Label Text="รับสินค้าในรายการซื้อ" FontSize="16"
+                                  FontFamily="GoogleSansSureSemibold"
+                                  TextColor="{StaticResource Primary}" />
+                           <Label x:Name="DigitalGameLabel" FontSize="14"
+                                  FontFamily="GoogleSansSureSemibold" />
+                           <Label Text="เมื่อระบบยืนยันการชำระเงิน คุณจะเปิดดูข้อมูลส่งมอบได้จากรายการซื้อ"
+                                  FontSize="12" TextColor="{StaticResource Muted}" />
+                       </VerticalStackLayout>
+                    </Border>
+                    <Label Text="วิธีชำระเงินที่ระบบรองรับ" FontSize="15"
+                          FontFamily="GoogleSansSureSemibold" Margin="0,0,0,9" />
+                    <VerticalStackLayout x:Name="PaymentMethods" Spacing="9" />
+                    <Border x:Name="PriceBreakdown" Stroke="#F5F2FA"
+                           StrokeShape="RoundRectangle 12" BackgroundColor="White"
+                           Padding="15,8,15,17" Margin="0,21,0,17">
+                       <VerticalStackLayout Spacing="12">
+                           <Grid ColumnDefinitions="*,Auto">
+                               <Label Text="ราคาสินค้า" Style="{StaticResource SubtitleStyle}" FontSize="12" />
+                               <Label x:Name="ItemPriceLabel" Grid.Column="1" FontSize="13"
+                                      TextColor="{StaticResource Primary}" />
+                           </Grid>
+                           <Grid x:Name="ShippingRow" ColumnDefinitions="*,Auto">
+                               <Label Text="ค่าจัดส่ง" Style="{StaticResource SubtitleStyle}" FontSize="12" />
+                               <Label x:Name="ShippingFeeLabel" Grid.Column="1" FontSize="13"
+                                      TextColor="{StaticResource Primary}" />
+                           </Grid>
+                           <Grid ColumnDefinitions="*,Auto">
+                               <Label Text="ค่าบริการผู้ซื้อ" Style="{StaticResource SubtitleStyle}" FontSize="12" />
+                               <Label x:Name="BuyerFeeLabel" Grid.Column="1" FontSize="13"
+                                      TextColor="{StaticResource Primary}" />
+                           </Grid>
+                           <BoxView HeightRequest="1" BackgroundColor="#EFEBF6" />
+                           <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                               <Label Text="ยอดชำระทั้งหมด" FontSize="14"
+                                      FontFamily="GoogleSansSureSemibold" VerticalOptions="Center" />
+                               <Label x:Name="BuyerTotalLabel" Grid.Column="1" FontSize="23"
+                                      FontFamily="GoogleSansSureSemibold" TextColor="#F42F69" />
+                           </Grid>
+                           <Label Text="THB · ยอดจากใบเสนอราคาของระบบ" HorizontalOptions="End"
+                                  FontSize="11" TextColor="{StaticResource Muted}" />
+                       </VerticalStackLayout>
+                    </Border>
+                    <Grid x:Name="InspectionTermsRow" ColumnDefinitions="*,Auto" ColumnSpacing="8"
+                         Padding="0,12" MinimumHeightRequest="74">
+                       <VerticalStackLayout VerticalOptions="Center" Spacing="3">
+                           <Label x:Name="InspectionLabel" FontSize="14"
+                                  FontFamily="GoogleSansSureSemibold" />
+                           <Label x:Name="InspectionStartLabel" FontSize="12"
+                                  TextColor="{StaticResource Muted}" />
+                           <Label x:Name="QuoteExpiresLabel" FontSize="11"
+                                  TextColor="{StaticResource Muted}" />
+                       </VerticalStackLayout>
+                       <Button Grid.Column="1" Text="อ่านข้อตกลง" Clicked="OnTermsClicked"
+                               Style="{StaticResource TextButtonStyle}" FontSize="12"
+                               Padding="3,0" VerticalOptions="Center" />
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" Margin="0,15,0,17">
+                       <CheckBox x:Name="AcceptCheck" AutomationId="agreementAccepted"
+                                 VerticalOptions="Start"
+                                 SemanticProperties.Description="ยอมรับข้อตกลงการซื้อขาย" />
+                       <Label Grid.Column="1" Text="ตรวจสินค้า ตำหนิ ยอดและเงื่อนไขแล้ว ยอมรับข้อตกลง"
+                              VerticalOptions="Center" FontSize="13" />
+                    </Grid>
+                    <Label x:Name="SubmitError" AutomationId="checkoutSubmitError"
+                          IsVisible="False" FontSize="13" TextColor="{StaticResource Error}"
+                          Margin="0,0,0,8" />
+                    <Button x:Name="CreateButton" Text="ยืนยันคำสั่งซื้อตามใบเสนอราคา"
+                           Clicked="OnCreateClicked" FontSize="15" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Sure.Mobile.Controls"
+             x:Class="Sure.Mobile.Pages.ProductsPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="White" Title="ลิงก์ของฉัน">
+    <Grid RowDefinitions="62,*,67">
+        <Grid Padding="16,0" ColumnDefinitions="36,*" ColumnSpacing="8">
+            <ImageButton Source="icon_back_ink.png" BackgroundColor="Transparent"
+                         Padding="8" MinimumHeightRequest="44" Clicked="OnBackClicked"
+                         SemanticProperties.Description="ย้อนกลับ" />
+            <Label Grid.Column="1" Text="ลิงก์ของฉัน" FontSize="14"
+                   FontAttributes="Bold" VerticalOptions="Center" />
+        </Grid>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16,12,16,25" Spacing="9">
+                <Grid ColumnDefinitions="*,44" ColumnSpacing="10">
+                    <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                        <Label Text="ลิงก์ของฉัน" FontSize="19" FontAttributes="Bold"
+                               TextColor="{StaticResource Primary}" />
+                        <Label Text="พร้อมส่งต่อให้คนซื้อ" FontSize="11"
+                               TextColor="{StaticResource Muted}" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1" Text="+" Clicked="OnCreateClicked"
+                            FontSize="24" CornerRadius="9" Padding="0"
+                            MinimumHeightRequest="44" WidthRequest="44"
+                            SemanticProperties.Description="สร้างลิงก์ขาย" />
+                </Grid>
+                <HorizontalStackLayout x:Name="ProductTypeChips" Spacing="6"
+                                       Margin="0,5,0,0">
+                    <Button x:Name="AllTypeButton" Text="ทั้งหมด" Clicked="OnAllTypeClicked"
+                            MinimumHeightRequest="44" FontSize="12"
+                            CornerRadius="8" Padding="12,7" />
+                    <Button x:Name="PhysicalTypeButton" Text="สิ่งของ"
+                            ImageSource="icon_package_filter.png" ContentLayout="Left,4"
+                            Clicked="OnPhysicalTypeClicked" MinimumHeightRequest="44"
+                            FontSize="12" CornerRadius="8" Padding="10,7" />
+                    <Button x:Name="DigitalTypeButton" Text="ดิจิทัล"
+                            ImageSource="icon_gamepad_filter.png" ContentLayout="Left,4"
+                            Clicked="OnDigitalTypeClicked" MinimumHeightRequest="44"
+                            FontSize="12" CornerRadius="8" Padding="10,7" />
+                </HorizontalStackLayout>
+                <Border Stroke="#E7E3F1" StrokeShape="RoundRectangle 8"
+                        BackgroundColor="#F5F3F9" Padding="8,0">
+                    <Picker x:Name="StatusPicker" Title="สถานะสินค้า"
+                            FontSize="12" SelectedIndexChanged="OnFilterChanged">
+                        <Picker.Items>
+                            <x:String>ทุกสถานะ</x:String>
+                            <x:String>ฉบับร่าง</x:String>
+                            <x:String>เปิดขาย</x:String>
+                            <x:String>จองแล้ว</x:String>
+                            <x:String>ขายแล้ว</x:String>
+                            <x:String>เก็บถาวร</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </Border>
+                <ActivityIndicator x:Name="Loading" IsVisible="False"
+                                   SemanticProperties.Description="กำลังโหลดสินค้า" />
+                <Label x:Name="Message" IsVisible="False" FontSize="13"
+                       Style="{StaticResource SubtitleStyle}" />
+                <Button x:Name="RetryButton" Text="ลองโหลดอีกครั้ง" IsVisible="False"
+                        Clicked="OnRefreshClicked" Style="{StaticResource TextButtonStyle}" />
+                <VerticalStackLayout x:Name="Items" Spacing="0" />
+                <VerticalStackLayout x:Name="EmptyProducts" IsVisible="False" Spacing="8"
+                                     HorizontalOptions="Center" Margin="0,30,0,0">
+                    <Border BackgroundColor="#F5F3F9" StrokeThickness="0"
+                            StrokeShape="RoundRectangle 10" WidthRequest="44"
+                            HeightRequest="44" HorizontalOptions="Center">
+                        <Image Source="icon_link_empty.png" WidthRequest="22"
+                               HeightRequest="22" />
+                    </Border>
+                    <Label x:Name="EmptyHeading" Text="เริ่มจากลิงก์แรกของคุณ" FontSize="14"
+                           FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                    <Label x:Name="EmptySubtitle"
+                           Text="เพิ่มรูป ใส่ราคา แล้วส่งให้คนซื้อ" FontSize="12"
+                           TextColor="{StaticResource Muted}"
+                           HorizontalTextAlignment="Center" />
+                    <Button Text="+ สร้างลิงก์ขาย" Margin="0,16,0,0"
+                            Clicked="OnCreateClicked" />
+                </VerticalStackLayout>
+                <Button x:Name="MoreButton" Text="ดูรายการเพิ่มเติม"
+                        Style="{StaticResource SecondaryButtonStyle}" IsVisible="False"
+                        Clicked="OnMoreClicked" />
+                <Label x:Name="DevBanner" Text="DEV TEST · รายการทดลอง ไม่มีการชำระเงินจริง"
+                       FontSize="10" TextColor="{StaticResource Muted}"
+                       IsVisible="False" />
+            </VerticalStackLayout>
+        </ScrollView>
+        <controls:SureBottomNavigation x:Name="BottomNavigation" Grid.Row="2" />
+    </Grid>
+</ContentPage>

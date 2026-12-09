@@ -93,7 +93,7 @@ Response list ใช้ `{ "items": [], "nextCursor": null }`; cursor ใช้�
 | 5 | POST `/auth/logout` | Browser + CSRF | `{}` | `{}` |
 | 6 | GET `/me` | Member | ไม่มี | MemberResponse |
 | 7 | GET `/me/dashboard` | Member | ไม่มี | DashboardResponse |
-| 8 | GET `/me/products` | Member | status?, limit?, cursor? | ProductListResponse |
+| 8 | GET `/me/products` | Member | status?, productType?, limit?, cursor? | ProductListResponse |
 | 9 | GET `/deals/{shareToken}` | Public | path shareToken | DealResponse |
 | 10 | POST `/products` | Member | `{}` | ProductResponse |
 | 11 | GET `/products/{productId}` | เจ้าของสินค้า | path productId | ProductResponse |
@@ -281,9 +281,10 @@ Body `{}`. **200 → `{}`**. เพิกถอน session ปัจจุบั
 | Query | Required / validation |
 |---|---|
 | status | optional; draft / active / reserved / sold / archived; ไม่ส่ง = ทุกสถานะ |
+| productType | optional; physical / digital; ไม่ส่ง = ทั้งสองประเภท |
 | limit, cursor | optional ตาม pagination |
 
-**200 → ProductListResponse**. ดูได้เฉพาะ seller_id=current member; ยังไม่มี product search สาธารณะใน UI นี้
+**200 → ProductListResponse**. ดูได้เฉพาะ seller_id=current member; cursor ผูกกับ status และ productType ที่เลือก; ยังไม่มี product search สาธารณะใน UI นี้
 
 ## 6. รายละเอียด endpoints: สินค้า รูป และลิงก์
 

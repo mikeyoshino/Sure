@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Sure.Mobile.Controls.SureBottomNavigation"
+             BackgroundColor="White">
+    <Grid RowDefinitions="1,66">
+        <BoxView BackgroundColor="{StaticResource Outline}" />
+        <Grid x:Name="SellerTabs" Grid.Row="1" ColumnDefinitions="*,*,*"
+              ColumnSpacing="10" Padding="12,4">
+            <Grid x:Name="HomePill" Grid.Column="0" Margin="0,3">
+                <Border x:Name="HomeBackground" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 6" />
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center"
+                                     Spacing="1">
+                    <Image x:Name="HomeIcon" Source="nav_house.png"
+                           WidthRequest="19" HeightRequest="19" />
+                    <Label x:Name="HomeText" Text="หน้าหลัก" FontSize="10"
+                           FontFamily="GoogleSansSure" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+                <Button x:Name="HomeButton" BackgroundColor="Transparent" Padding="0"
+                        MinimumHeightRequest="0" Clicked="OnHomeClicked"
+                        Pressed="OnTabPressed" Released="OnTabReleased"
+                        SemanticProperties.Description="หน้าหลัก" />
+            </Grid>
+            <Grid x:Name="OrdersPill" Grid.Column="1" Margin="0,3">
+                <Border x:Name="OrdersBackground" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 6" />
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center"
+                                     Spacing="1">
+                    <Image x:Name="OrdersIcon" Source="icon_package_filter.png"
+                           WidthRequest="19" HeightRequest="19" />
+                    <Label x:Name="OrdersText" Text="รายการขาย" FontSize="10"
+                           FontFamily="GoogleSansSure" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+                <Button x:Name="OrdersButton" BackgroundColor="Transparent" Padding="0"
+                        MinimumHeightRequest="0" Clicked="OnOrdersClicked"
+                        Pressed="OnTabPressed" Released="OnTabReleased"
+                        SemanticProperties.Description="รายการขาย" />
+            </Grid>
+            <Grid x:Name="AccountPill" Grid.Column="2" Margin="0,3">
+                <Border x:Name="AccountBackground" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 6" />
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center"
+                                     Spacing="1">
+                    <Image x:Name="AccountIcon" Source="nav_account.png"
+                           WidthRequest="19" HeightRequest="19" />
+                    <Label x:Name="AccountText" Text="บัญชี" FontSize="10"
+                           FontFamily="GoogleSansSure" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+                <Button x:Name="AccountButton" BackgroundColor="Transparent" Padding="0"
+                        MinimumHeightRequest="0" Clicked="OnAccountClicked"
+                        Pressed="OnTabPressed" Released="OnTabReleased"
+                        SemanticProperties.Description="บัญชี" />
+            </Grid>
+        </Grid>
+        <Grid x:Name="BuyerTabs" Grid.Row="1" ColumnDefinitions="*,*,*"
+              ColumnSpacing="10" Padding="12,4" IsVisible="False">
+            <Grid x:Name="BuyerHomeTab" Grid.Column="0" Margin="0,3">
+                <Border x:Name="BuyerHomeBackground" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 6" />
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center"
+                                     Spacing="1">
+                    <Image x:Name="BuyerHomeIcon" Source="nav_house.png"
+                           WidthRequest="19" HeightRequest="19" />
+                    <Label x:Name="BuyerHomeText" Text="หน้าหลัก" FontSize="10"
+                           FontFamily="GoogleSansSure" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+                <Button BackgroundColor="Transparent" Padding="0" MinimumHeightRequest="0"
+                        Clicked="OnHomeClicked" Pressed="OnTabPressed" Released="OnTabReleased"
+                        SemanticProperties.Description="หน้าหลัก" />
+            </Grid>
+            <Grid x:Name="BuyerOrdersTab" Grid.Column="1" Margin="0,3">
+                <Border x:Name="BuyerOrdersBackground" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 6" />
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center"
+                                     Spacing="1">
+                    <Image x:Name="BuyerOrdersIcon" Source="nav_orders.png"
+                           WidthRequest="19" HeightRequest="19" />
+                    <Label x:Name="BuyerOrdersText" Text="รายการซื้อ" FontSize="10"
+                           FontFamily="GoogleSansSure" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+                <Button BackgroundColor="Transparent" Padding="0" MinimumHeightRequest="0"
+                        Clicked="OnOrdersClicked" Pressed="OnTabPressed" Released="OnTabReleased"
+                        SemanticProperties.Description="รายการซื้อ" />
+            </Grid>
+            <Grid x:Name="BuyerAccountTab" Grid.Column="2" Margin="0,3">
+                <Border x:Name="BuyerAccountBackground" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 6" />
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center"
+                                     Spacing="1">
+                    <Image x:Name="BuyerAccountIcon" Source="nav_account.png"
+                           WidthRequest="19" HeightRequest="19" />
+                    <Label x:Name="BuyerAccountText" Text="บัญชี" FontSize="10"
+                           FontFamily="GoogleSansSure" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+                <Button BackgroundColor="Transparent" Padding="0" MinimumHeightRequest="0"
+                        Clicked="OnAccountClicked" Pressed="OnTabPressed" Released="OnTabReleased"
+                        SemanticProperties.Description="บัญชี" />
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentView>

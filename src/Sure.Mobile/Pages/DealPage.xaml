@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Sure.Mobile.Pages.DealPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="White" Title="ลิงก์ซื้อขาย">
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Grid HeightRequest="46" Padding="22,0" ColumnDefinitions="32,*">
+            <Image Source="icon_back_ink.png" WidthRequest="24" HeightRequest="24"
+                   VerticalOptions="Center" SemanticProperties.Description="ย้อนกลับ">
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnHeaderBackTapped" />
+                </Image.GestureRecognizers>
+            </Image>
+            <Label x:Name="HeaderTitle" Grid.Column="1" Text="ลิงก์ซื้อขาย" FontSize="22"
+                   FontAttributes="Bold" VerticalOptions="Center" />
+        </Grid>
+        <ScrollView x:Name="DealScroll" Grid.Row="1">
+            <VerticalStackLayout Padding="22,0,22,18" Spacing="8">
+                <Label x:Name="DevBanner" Text="[DEV TEST DATA — no real payment]"
+                       TextColor="{StaticResource Error}" FontAttributes="Bold"
+                       FontSize="10" IsVisible="False" />
+                <VerticalStackLayout x:Name="LookupPanel" Spacing="8">
+                    <Border Stroke="{StaticResource Outline}" StrokeShape="RoundRectangle 10"
+                            Padding="7,0" BackgroundColor="White">
+                        <Entry x:Name="TokenEntry" Placeholder="วางลิงก์ /deals/... หรือ shareToken"
+                               AutomationId="shareToken" TextChanged="OnTokenChanged" FontSize="14" />
+                    </Border>
+                    <Button Text="ดูรายละเอียดลิงก์" Clicked="OnLoadClicked"
+                            Style="{StaticResource SecondaryButtonStyle}" />
+                </VerticalStackLayout>
+                <ActivityIndicator x:Name="Loading" IsVisible="False"
+                                   SemanticProperties.Description="กำลังโหลดข้อมูลสินค้า" />
+                <Label x:Name="Message" Style="{StaticResource SubtitleStyle}" />
+                <VerticalStackLayout x:Name="DealCard" IsVisible="False" Spacing="0">
+                    <VerticalStackLayout x:Name="DealSummary" Spacing="12">
+                        <Grid x:Name="Photos" HeightRequest="238" RowDefinitions="*,*"
+                              ColumnDefinitions="2*,*" RowSpacing="4" ColumnSpacing="4"
+                              BackgroundColor="#F4F2FA" />
+                        <Border x:Name="DigitalVisual" IsVisible="False"
+                                HeightRequest="160" BackgroundColor="#F4F2FA"
+                                StrokeThickness="0" StrokeShape="RoundRectangle 10">
+                            <Label Text="ดิจิทัล" FontSize="26" FontAttributes="Bold"
+                                   TextColor="{StaticResource Primary}"
+                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Label x:Name="PhotoCountLabel" Style="{StaticResource SubtitleStyle}" FontSize="13" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <Label x:Name="TitleLabel" FontSize="21" FontAttributes="Bold" />
+                            <Label x:Name="PriceLabel" Grid.Column="1" FontSize="22"
+                                   FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                        </Grid>
+                        <Label x:Name="SummaryFees" Style="{StaticResource SubtitleStyle}" FontSize="13" />
+                        <BoxView HeightRequest="1" BackgroundColor="{StaticResource Outline}" />
+                        <Label x:Name="SellerLabel" TextColor="{StaticResource Primary}" />
+                        <Label x:Name="ConditionLabel" FontAttributes="Bold" />
+                        <Label x:Name="DefectsLabel" TextColor="{StaticResource Error}" />
+                        <Label x:Name="TermsLabel" TextColor="{StaticResource Primary}" />
+                        <Border x:Name="CheckoutNotice" IsVisible="False" Stroke="#F9C6D0"
+                                StrokeShape="RoundRectangle 10" BackgroundColor="#FFF1F4" Padding="10">
+                            <Label x:Name="NoticeLabel" TextColor="{StaticResource Error}"
+                                   FontSize="13" FontAttributes="Bold" />
+                        </Border>
+                        <Button Text="ดูรายละเอียดสินค้า" ImageSource="icon_arrow_white.png"
+                                ContentLayout="Right,8" Clicked="OnDetailsClicked" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="DealDetails" IsVisible="False" Spacing="12">
+                        <Border x:Name="DetailsPhotoPanel" StrokeThickness="0" StrokeShape="RoundRectangle 12"
+                                HeightRequest="238" BackgroundColor="#F4F2FA" Padding="0">
+                            <Grid>
+                                <Image x:Name="DetailsImage" Aspect="AspectFit" HeightRequest="238" />
+                                <Label x:Name="DetailsPhotoError" Text="ไม่สามารถแสดงรูปนี้ได้"
+                                       IsVisible="False" TextColor="{StaticResource Error}"
+                                       VerticalOptions="Center" HorizontalOptions="Center" />
+                                <Border VerticalOptions="End" HorizontalOptions="End" Margin="8"
+                                        StrokeThickness="0" StrokeShape="RoundRectangle 7"
+                                        BackgroundColor="{StaticResource Primary}" Padding="8,4">
+                                    <Label x:Name="DetailsPhotoNumber" FontSize="12" TextColor="White" />
+                                </Border>
+                            </Grid>
+                        </Border>
+                        <ScrollView x:Name="DetailsPhotoThumbnails" Orientation="Horizontal"
+                                    HorizontalScrollBarVisibility="Never">
+                            <HorizontalStackLayout x:Name="DetailsThumbnails" Spacing="8" />
+                        </ScrollView>
+                        <Label x:Name="DetailsPhotoCaption" Style="{StaticResource SubtitleStyle}" FontSize="13" />
+                        <Label x:Name="DetailsDefectBadge" IsVisible="False"
+                               Text="รูปตำหนิ" TextColor="{StaticResource Error}" FontAttributes="Bold" />
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label x:Name="DetailsTitleLabel" FontSize="20" FontAttributes="Bold" />
+                            <Label x:Name="DetailsPriceLabel" Grid.Column="1" FontSize="21"
+                                   FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                        </Grid>
+                        <Label Text="สภาพและตำหนิ" FontAttributes="Bold" />
+                        <Label x:Name="DetailsCondition" />
+                        <Label x:Name="DetailsDefects" TextColor="{StaticResource Error}" />
+                        <BoxView HeightRequest="1" BackgroundColor="{StaticResource Outline}" />
+                        <Label Text="รายละเอียดสินค้า" FontAttributes="Bold" />
+                        <Label x:Name="DescriptionLabel" />
+                        <BoxView HeightRequest="1" BackgroundColor="{StaticResource Outline}" />
+                        <Label Text="สรุปยอดจากระบบ" FontAttributes="Bold" />
+                        <Label x:Name="AmountsLabel" TextColor="{StaticResource Primary}" LineHeight="1.5" />
+                        <Label x:Name="DetailsTerms" TextColor="{StaticResource Primary}" />
+                        <Button x:Name="ReadTermsButton" Text="อ่านข้อตกลงการซื้อขาย"
+                                Style="{StaticResource SecondaryButtonStyle}" IsVisible="False"
+                                Clicked="OnReadTermsClicked" />
+                        <Label x:Name="CheckoutLabel" TextColor="{StaticResource Error}"
+                               FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                    <Button Text="ดูสินค้าอีกลิงก์" Clicked="OnChangeLinkClicked"
+                            Style="{StaticResource TextButtonStyle}" HorizontalOptions="End" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+        <Border x:Name="StickyTotal" Grid.Row="2" IsVisible="False" Stroke="{StaticResource Outline}"
+                StrokeThickness="1" BackgroundColor="White" Padding="18,8,18,14">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <VerticalStackLayout VerticalOptions="Center" Spacing="0">
+                    <Label Text="ยอดชำระทั้งหมด" Style="{StaticResource SubtitleStyle}" FontSize="11" />
+                    <Label x:Name="StickyTotalLabel" TextColor="{StaticResource Primary}"
+                           FontAttributes="Bold" FontSize="20" />
+                    <Label x:Name="StickyBlockLabel" TextColor="{StaticResource Error}" FontSize="11" />
+                </VerticalStackLayout>
+                <Button x:Name="StickyCheckoutButton" Grid.Column="1" Text="ไปชำระเงิน"
+                        ImageSource="icon_arrow_white.png" ContentLayout="Right,8"
+                        IsEnabled="False" IsVisible="False" Clicked="OnCheckoutClicked"
+                        VerticalOptions="Center" />
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

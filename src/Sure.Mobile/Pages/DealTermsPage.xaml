@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Sure.Mobile.Pages.DealTermsPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="White" Title="ข้อตกลงการซื้อขาย">
+    <Grid RowDefinitions="Auto,*">
+        <Grid Padding="22,12" ColumnDefinitions="42,*">
+            <ImageButton Source="icon_back_ink.png" Padding="8" BackgroundColor="Transparent"
+                         Clicked="OnBackClicked" SemanticProperties.Description="ย้อนกลับ" />
+            <Label Grid.Column="1" Text="เงื่อนไขการซื้อขาย" FontSize="24"
+                   FontAttributes="Bold" VerticalOptions="Center" />
+        </Grid>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="22,20,22,32" Spacing="16">
+                <Label x:Name="DevBanner" Text="[DEV TEST DATA — no real payment]"
+                       TextColor="{StaticResource Error}" FontAttributes="Bold"
+                       FontSize="12" IsVisible="False" />
+                <Border StrokeThickness="0" StrokeShape="RoundRectangle 12"
+                        BackgroundColor="{StaticResource SoftIndigo}" Padding="18">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="ข้อตกลงการซื้อขาย" FontAttributes="Bold"
+                               FontSize="21" TextColor="{StaticResource Primary}" />
+                        <Label x:Name="VersionLabel" Style="{StaticResource SubtitleStyle}" />
+                    </VerticalStackLayout>
+                </Border>
+                <ActivityIndicator x:Name="Loading" IsVisible="False"
+                                   SemanticProperties.Description="กำลังโหลดข้อตกลง" />
+                <Label x:Name="Message" Style="{StaticResource SubtitleStyle}" />
+                <Button x:Name="RetryButton" Text="ลองโหลดอีกครั้ง" IsVisible="False"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Clicked="OnRetryClicked" />
+                <Label x:Name="PolicyText" FontSize="16" LineHeight="1.45" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
