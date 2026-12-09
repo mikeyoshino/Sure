@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Sure.Mobile.Pages.ProductTypeChooserPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="White" Title="สร้างลิงก์ขาย">
+    <Grid RowDefinitions="Auto,*">
+        <Grid HeightRequest="46" Padding="22,0" ColumnDefinitions="32,*,64">
+            <ImageButton Source="icon_back_ink.png" BackgroundColor="Transparent"
+                         WidthRequest="32" HeightRequest="44" Padding="4"
+                         Clicked="OnBackClicked" SemanticProperties.Description="ย้อนกลับ" />
+            <Label Grid.Column="1" Text="สร้างลิงก์ขาย" FontSize="16"
+                   FontAttributes="Bold" VerticalOptions="Center" />
+            <Grid x:Name="ModeControl" Grid.Column="2" HeightRequest="40"
+                  IsVisible="False" VerticalOptions="Center">
+                <Border BackgroundColor="#F5F3F9" Stroke="#E7E3F1"
+                        StrokeShape="RoundRectangle 8" />
+                <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center"
+                                       Spacing="5">
+                    <Label Text="ขาย" TextColor="{StaticResource Primary}" FontSize="12" />
+                    <Label Text="⌄" TextColor="{StaticResource Primary}" FontSize="15" />
+                </HorizontalStackLayout>
+                <Button Clicked="OnModeClicked" BackgroundColor="Transparent"
+                        Padding="0" MinimumHeightRequest="0"
+                        SemanticProperties.Description="สลับโหมดซื้อขาย" />
+            </Grid>
+        </Grid>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="22,0,22,28" Spacing="0">
+                <Label x:Name="DevBanner" Text="[DEV TEST DATA — no real payment]"
+                       TextColor="{StaticResource Error}" FontAttributes="Bold"
+                       FontSize="10" IsVisible="False" />
+                <Grid HeightRequest="36" Padding="38,0" ColumnDefinitions="*,*"
+                      ColumnSpacing="10">
+                    <HorizontalStackLayout HorizontalOptions="End" Spacing="8">
+                        <Border BackgroundColor="{StaticResource Primary}"
+                                StrokeThickness="0" StrokeShape="RoundRectangle 24"
+                                WidthRequest="24" HeightRequest="24">
+                            <Label Text="1" TextColor="White" FontSize="11"
+                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Label Text="สินค้า" TextColor="{StaticResource Primary}"
+                               FontSize="12" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Grid.Column="1" HorizontalOptions="Start" Spacing="8">
+                        <Border BackgroundColor="{StaticResource SoftIndigo}"
+                                StrokeThickness="0" StrokeShape="RoundRectangle 24"
+                                WidthRequest="24" HeightRequest="24">
+                            <Label Text="2" TextColor="{StaticResource Muted}" FontSize="11"
+                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Label Text="ราคา" TextColor="{StaticResource Muted}"
+                               FontSize="12" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Grid>
+                <Label Text="ประเภทสินค้า" TextColor="{StaticResource Muted}"
+                       FontSize="12" Margin="0,14,0,8" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="9">
+                    <Button x:Name="PhysicalTypeCard" Text="สิ่งของ"
+                            ImageSource="icon_package_filter_selected.png"
+                            ContentLayout="Left,6" BackgroundColor="{StaticResource Primary}"
+                            TextColor="White" CornerRadius="9" HeightRequest="50"
+                            FontSize="12" Padding="10,0" Clicked="OnPhysicalClicked"
+                            SemanticProperties.Description="สร้างลิงก์ขายสิ่งของ" />
+                    <Button x:Name="DigitalTypeCard" Grid.Column="1" Text="ดิจิทัล"
+                            ImageSource="icon_gamepad_filter.png" ContentLayout="Left,6"
+                            BackgroundColor="#F9F7FD" TextColor="{StaticResource Muted}"
+                            BorderColor="#E6E1F0" BorderWidth="1" CornerRadius="9"
+                            HeightRequest="50" FontSize="12" Padding="10,0"
+                            Clicked="OnDigitalClicked"
+                            SemanticProperties.Description="สร้างลิงก์ขายดิจิทัล" />
+                </Grid>
+                <Label Text="แตะประเภทสินค้าเพื่อเริ่มสร้างลิงก์"
+                       TextColor="{StaticResource Muted}" FontSize="12"
+                       Margin="0,14,0,0" />
+                <ActivityIndicator x:Name="Loading" IsVisible="False" Margin="0,12,0,0" />
+                <Label x:Name="Message" Style="{StaticResource SubtitleStyle}"
+                       Margin="0,10,0,0" IsVisible="False" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

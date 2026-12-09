@@ -1,0 +1,7 @@
+.vs/
+**/bin/
+**/obj/
+**/TestResults/
+.env.local
+.local/
+src/Sure.Mobile/Resources/Raw/dev-cert.sha256

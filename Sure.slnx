@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Sure.Api/Sure.Api.csproj" />
+    <Project Path="src/Sure.Mobile.Core/Sure.Mobile.Core.csproj" />
+    <Project Path="src/Sure.Mobile/Sure.Mobile.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Sure.Api.Tests/Sure.Api.Tests.csproj" />
+    <Project Path="tests/Sure.Mobile.Core.Tests/Sure.Mobile.Core.Tests.csproj" />
+  </Folder>
+</Solution>

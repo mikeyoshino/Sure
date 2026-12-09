@@ -30,6 +30,7 @@ namespace Sure.Api.Contracts
         AccountUnavailable = 1011,
         // HTTP 429: เกินข้อจำกัดการใช้ OTP/การเข้าสู่ระบบ
         AuthRateLimitExceeded = 1012,
+        DigitalDeliveryReauthenticationRequired = 1013,
 
         // Seller readiness
         // HTTP 409: ผู้ขายยังไม่ผ่านการยืนยัน
@@ -74,6 +75,11 @@ namespace Sure.Api.Contracts
         ProductDefectPhotoRequired = 3016,
         // HTTP 422: คำบรรยายรูปยาวหรือรูปแบบไม่ถูกต้อง
         ProductPhotoCaptionInvalid = 3017,
+        DigitalProductPhotosNotAllowed = 3018,
+
+        // Game catalog
+        GameNameInvalid = 3101,
+        GameUnavailable = 3102,
 
         // Orders and agreement
         // HTTP 404: ไม่พบคำสั่งซื้อหรือไม่มีสิทธิ์อ่าน
@@ -98,6 +104,7 @@ namespace Sure.Api.Contracts
         RecipientAddressInvalid = 4010,
         // HTTP 409: มีคำสั่งซื้อเดิมแต่ข้อมูลที่ส่งซ้ำต่างจากข้อตกลง
         ExistingOrderConflict = 4011,
+        DigitalTradingNotEnabled = 4012,
 
         // Payments and refunds
         // HTTP 404: ไม่พบ payment ของคำสั่งซื้อนี้
@@ -130,6 +137,14 @@ namespace Sure.Api.Contracts
         ShipmentAlreadySubmitted = 6003,
         // HTTP 409: ยังไม่มีหลักฐานส่งถึงที่ระบบตรวจยืนยัน
         ShipmentDeliveryUnverified = 6004,
+
+        // Private digital delivery
+        DigitalDeliveryContentRequired = 6101,
+        DigitalDeliveryContentInvalid = 6102,
+        DigitalDeliveryUnavailable = 6103,
+        DigitalDeliveryNotReady = 6104,
+        DigitalDeliveryRetentionExpired = 6105,
+        DigitalDeliveryNotApplicable = 6106,
 
         // Inspection and issues
         // HTTP 409: ยังไม่ถึงช่วงตรวจรับ

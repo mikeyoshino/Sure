@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Sure.Mobile.Controls"
+             x:Class="Sure.Mobile.Pages.OrderDetailPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="White" Title="ติดตามรายการ">
+    <Grid RowDefinitions="48,*,Auto" BackgroundColor="White">
+        <Grid Padding="22,0" ColumnDefinitions="36,*,35">
+            <ImageButton Source="icon_back_ink.png" BackgroundColor="Transparent"
+                         Padding="8" MinimumHeightRequest="44"
+                         Clicked="OnBackClicked" SemanticProperties.Description="ย้อนกลับ" />
+            <Label Grid.Column="1" Text="ติดตามรายการ" VerticalOptions="Center"
+                   FontSize="20" FontAttributes="Bold" />
+            <Label x:Name="DevBanner" Grid.Column="1"
+                   Text="DEV TEST · ไม่มีการชำระเงินจริง"
+                   TextColor="{StaticResource Error}" FontSize="8"
+                   FontAttributes="Bold" VerticalOptions="End"
+                   Margin="0,0,0,1" IsVisible="False"
+                   AutomationId="orderDevBanner" />
+            <Button Grid.Column="2" Text="↻" BackgroundColor="Transparent"
+                    TextColor="{StaticResource Primary}" FontSize="22"
+                    Padding="0" Clicked="OnRefreshClicked"
+                    SemanticProperties.Description="โหลดสถานะล่าสุด" />
+        </Grid>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="22,3,22,22" Spacing="0">
+                <ActivityIndicator x:Name="Loading" IsVisible="False"
+                                   SemanticProperties.Description="กำลังโหลดสถานะรายการ" />
+                <Label x:Name="Message" Style="{StaticResource SubtitleStyle}" FontSize="13"
+                       AutomationId="orderDetailMessage" />
+                <VerticalStackLayout x:Name="Detail" IsVisible="False" Spacing="0">
+                    <Label x:Name="OrderNumberLabel" TextColor="{StaticResource Muted}"
+                           FontSize="13" Margin="0,1,0,1" />
+                    <Label x:Name="HeadingLabel" TextColor="{StaticResource Primary}"
+                           FontSize="24" FontAttributes="Bold" Margin="0,0,0,8" />
+                    <Grid ColumnDefinitions="78,*,22" HeightRequest="94" ColumnSpacing="12"
+                          Margin="0,0,0,9">
+                        <Border StrokeThickness="0" StrokeShape="RoundRectangle 9"
+                                BackgroundColor="#F4F2FA" Padding="0"
+                                HeightRequest="92" WidthRequest="78" VerticalOptions="Center">
+                            <Grid>
+                                <Image x:Name="CoverImage" Aspect="AspectFill"
+                                       IsVisible="False" HeightRequest="92" WidthRequest="78" />
+                                <Label x:Name="CoverFallback" Text="ไม่มีรูป"
+                                       FontSize="10" TextColor="{StaticResource Muted}"
+                                       HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                            <Label x:Name="ProductTitle" FontSize="16" FontAttributes="Bold"
+                                   LineBreakMode="TailTruncation" MaxLines="2" />
+                            <Label x:Name="ProductSubtitle" Text="สินค้าและตำหนิที่ตกลง" FontSize="12"
+                                   TextColor="{StaticResource Muted}" />
+                        </VerticalStackLayout>
+                        <Image Grid.Column="2" Source="icon_chevron.png" WidthRequest="20"
+                               HeightRequest="20" VerticalOptions="Center" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSnapshotTapped" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                    <BoxView HeightRequest="1" BackgroundColor="{StaticResource Outline}"
+                             Margin="0,0,0,17" />
+                    <Border BackgroundColor="#F6F3FD" StrokeThickness="0"
+                            StrokeShape="RoundRectangle 10" Padding="14,12"
+                            HeightRequest="68" Margin="0,0,0,23">
+                        <Grid ColumnDefinitions="26,*" ColumnSpacing="10">
+                            <Image Source="icon_shield_check.png" WidthRequest="25"
+                                   HeightRequest="25" VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center"
+                                                 Spacing="1">
+                                <Label Text="สถานะเงิน" FontSize="11"
+                                       TextColor="{StaticResource Muted}" />
+                                <Label x:Name="MoneyStatusLabel" FontSize="14"
+                                       FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                    <VerticalStackLayout x:Name="Timeline" Spacing="0" />
+                    <Border x:Name="DigitalDeliveryPanel" IsVisible="False"
+                            Stroke="{StaticResource Outline}" StrokeShape="RoundRectangle 10"
+                            BackgroundColor="#F6F3FD" Padding="12" Margin="0,14,0,0">
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="ข้อมูลส่งมอบดิจิทัล" FontAttributes="Bold"
+                                   TextColor="{StaticResource Primary}" />
+                            <Label x:Name="DigitalDeliveryStatus" FontSize="13" />
+                            <Label Text="เริ่มตรวจรับเมื่อเปิดข้อมูลครั้งแรก"
+                                   TextColor="{StaticResource Muted}" FontSize="12" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Button x:Name="ExtraDetailsButton" Text="รายละเอียดการชำระ ข้อตกลง และที่อยู่"
+                            ImageSource="icon_down_primary.png" ContentLayout="Right,6"
+                            Clicked="OnExtraDetailsClicked" Margin="0,12,0,0"
+                            Style="{StaticResource TextButtonStyle}" FontSize="12" />
+                    <VerticalStackLayout x:Name="ExtraDetails" IsVisible="False" Spacing="12">
+                        <Label Text="หลักฐาน ณ วันที่สั่งซื้อ" FontAttributes="Bold" />
+                        <Label x:Name="ProductLabel" FontSize="13" />
+                        <Label x:Name="AmountsLabel" FontSize="13" />
+                        <Label x:Name="TermsLabel" FontSize="13" TextColor="{StaticResource Muted}" />
+                        <Button Text="อ่านข้อตกลงฉบับที่ตกลง" Clicked="OnTermsClicked"
+                                Style="{StaticResource SecondaryButtonStyle}" />
+                        <Label Text="การชำระเงิน" FontAttributes="Bold" />
+                        <Label x:Name="PaymentLabel" FontSize="13" />
+                        <Label x:Name="RefundLabel" FontSize="13" TextColor="{StaticResource Error}" />
+                        <Button x:Name="PayButton" Text="เลือกวิธีชำระเงิน" IsVisible="False"
+                                Clicked="OnPayClicked" />
+                        <Button x:Name="RetryPaymentButton" Text="ตรวจคำขอชำระด้วยรหัสเดิม"
+                                IsVisible="False" Style="{StaticResource SecondaryButtonStyle}"
+                                Clicked="OnRetryPaymentClicked" />
+                        <Button x:Name="ResumeButton" Text="ตรวจผลการชำระเดิม" IsVisible="False"
+                                Style="{StaticResource SecondaryButtonStyle}" Clicked="OnResumeClicked" />
+                        <Button x:Name="NextActionButton" Text="เปิดหน้าชำระจากผู้ให้บริการ"
+                                IsVisible="False" Clicked="OnNextActionClicked" />
+                        <Label x:Name="DeliveryHeading" Text="จัดส่งและตรวจรับ" FontAttributes="Bold" />
+                        <Label x:Name="ShipmentLabel" FontSize="13" />
+                        <Label x:Name="DeadlineLabel" FontSize="13"
+                               TextColor="{StaticResource Primary}" />
+                        <Label x:Name="IssueLabel" FontSize="13" />
+                        <Label x:Name="PayoutLabel" FontSize="13" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+        <VerticalStackLayout Grid.Row="2" Spacing="0" BackgroundColor="White">
+            <controls:SureBottomNavigation x:Name="BottomNavigation" HeightRequest="67"
+                                           IsVisible="False" />
+            <VerticalStackLayout x:Name="ActionPanel" IsVisible="False"
+                                 Padding="22,4,22,12" Spacing="8">
+                <Button x:Name="ConfirmButton" Text="ยืนยันการตรวจรับ"
+                        IsVisible="False" Clicked="OnConfirmClicked" />
+                <Button x:Name="RevealButton" Text="เปิดข้อมูลส่งมอบ"
+                        IsVisible="False" Clicked="OnRevealClicked" />
+                <Button x:Name="ReauthenticateButton" Text="ยืนยันตัวตนอีกครั้งเพื่อเปิดข้อมูล"
+                        IsVisible="False" Clicked="OnReauthenticateClicked"
+                        Style="{StaticResource SecondaryButtonStyle}" />
+                <Button x:Name="IssueButton" Text="แจ้งปัญหา" IsVisible="False"
+                        Style="{StaticResource SecondaryButtonStyle}" Clicked="OnShowIssueClicked" />
+                <Border x:Name="CarrierFrame" IsVisible="False"
+                        Stroke="{StaticResource Outline}" StrokeShape="RoundRectangle 10"
+                        BackgroundColor="White" Padding="9,1">
+                    <Picker x:Name="CarrierPicker" Title="เลือกขนส่ง" />
+                </Border>
+                <Border x:Name="TrackingFrame" IsVisible="False"
+                        Stroke="{StaticResource Outline}" StrokeShape="RoundRectangle 10"
+                        BackgroundColor="White" Padding="9,1">
+                    <Entry x:Name="TrackingEntry" Placeholder="หมายเลขพัสดุ"
+                           AutomationId="trackingNumber" />
+                </Border>
+                <Button x:Name="ShipButton" Text="ยืนยันการส่งพัสดุ" IsVisible="False"
+                        Clicked="OnShipClicked" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+        <Grid x:Name="SnapshotOverlay" Grid.RowSpan="3" IsVisible="False"
+              BackgroundColor="White" ZIndex="5" RowDefinitions="62,*">
+            <Grid Padding="22,0" ColumnDefinitions="36,*">
+                <ImageButton Source="icon_back_ink.png" BackgroundColor="Transparent"
+                             Padding="8" Clicked="OnCloseSnapshotClicked"
+                             SemanticProperties.Description="ย้อนกลับ" />
+                <Label Grid.Column="1" Text="รายละเอียดที่ตกลงซื้อ" FontSize="21"
+                       FontAttributes="Bold" VerticalOptions="Center" />
+            </Grid>
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout Padding="22,14,22,28" Spacing="12">
+                    <VerticalStackLayout x:Name="SnapshotPhotoSection" Spacing="6">
+                        <Border BackgroundColor="#F0EDFA" StrokeThickness="0"
+                                StrokeShape="RoundRectangle 9" Padding="0">
+                            <Grid HeightRequest="244">
+                                <Image x:Name="SnapshotImage" Aspect="AspectFit" />
+                                <Label x:Name="SnapshotPhotoError" Text="ไม่สามารถแสดงรูปนี้ได้"
+                                       IsVisible="False" FontSize="13"
+                                       TextColor="{StaticResource Error}"
+                                       HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                        <Label Text="ภาพหลักฐานสินค้า ณ วันที่สั่งซื้อ" FontSize="12"
+                               TextColor="{StaticResource Muted}" />
+                        <VerticalStackLayout x:Name="Photos" Spacing="6" />
+                    </VerticalStackLayout>
+                    <Label x:Name="SnapshotTitle" FontSize="21" FontAttributes="Bold" />
+                    <Label x:Name="SnapshotDescription" FontSize="14" />
+                    <Label x:Name="SnapshotAmounts" TextColor="{StaticResource Primary}"
+                           FontSize="15" />
+                    <Button Text="อ่านข้อตกลง" Clicked="OnTermsClicked"
+                            Style="{StaticResource SecondaryButtonStyle}" />
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+        <Grid x:Name="ConfirmOverlay" Grid.RowSpan="3" IsVisible="False"
+              BackgroundColor="#880E0B32" ZIndex="6">
+            <Border VerticalOptions="End" BackgroundColor="White" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18,18,0,0" Padding="22,18,22,26">
+                <VerticalStackLayout Spacing="14">
+                    <BoxView WidthRequest="38" HeightRequest="4" CornerRadius="2"
+                             BackgroundColor="#DED7ED" HorizontalOptions="Center" />
+                    <Grid ColumnDefinitions="*,42">
+                        <Label Text="ยืนยันผลตรวจสอบสินค้า" FontSize="21"
+                               TextColor="{StaticResource Primary}" FontAttributes="Bold"
+                               VerticalOptions="Center" />
+                        <ImageButton Grid.Column="1" Source="icon_x_muted.png"
+                                     Clicked="OnCloseConfirmClicked" BackgroundColor="#F5F2FB"
+                                     Padding="10" SemanticProperties.Description="ปิด" />
+                    </Grid>
+                    <Label Text="คุณได้รับสินค้าและตรวจแล้วว่าตรงตามรายละเอียด รวมถึงตำหนิที่ผู้ขายแจ้งไว้ใช่ไหม?"
+                           TextColor="{StaticResource Muted}" FontSize="14" />
+                    <Label Text="เมื่อยืนยัน จึงเริ่มดำเนินการจ่ายให้ผู้ขายตามเงื่อนไข ไม่ใช่หลักฐานจ่ายสำเร็จ"
+                           TextColor="{StaticResource Muted}" FontSize="14" />
+                    <Button Text="ยืนยันผลตรวจสอบ" Clicked="OnSubmitConfirmClicked" />
+                    <Button Text="ตรวจสอบอีกครั้ง" Clicked="OnCloseConfirmClicked"
+                            Style="{StaticResource SecondaryButtonStyle}" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+        <Grid x:Name="IssueOverlay" Grid.RowSpan="3" IsVisible="False"
+              BackgroundColor="#880E0B32" ZIndex="6">
+            <Border VerticalOptions="End" BackgroundColor="White" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18,18,0,0" Padding="22,18,22,30">
+                <VerticalStackLayout Spacing="14">
+                    <BoxView WidthRequest="38" HeightRequest="4" CornerRadius="2"
+                             BackgroundColor="#DED7ED" HorizontalOptions="Center" />
+                    <Grid ColumnDefinitions="*,42">
+                        <Label Text="แจ้งปัญหาสินค้า" FontSize="21" FontAttributes="Bold"
+                               TextColor="{StaticResource Primary}" VerticalOptions="Center" />
+                        <ImageButton Grid.Column="1" Source="icon_x_muted.png"
+                                     Clicked="OnCloseIssueClicked" BackgroundColor="#F5F2FB"
+                                     Padding="10" SemanticProperties.Description="ปิด" />
+                    </Grid>
+                    <Label Text="ปัญหาที่ต่างจากข้อตกลง" FontSize="13"
+                           TextColor="{StaticResource Muted}" />
+                    <Border Stroke="#DED7ED" StrokeShape="RoundRectangle 9" Padding="8,4">
+                        <Editor x:Name="IssueEntry" Placeholder="อธิบายสิ่งที่พบ เช่น มีรอยแตกที่ไม่ได้แจ้งไว้"
+                                HeightRequest="85" AutoSize="Disabled" FontSize="14"
+                                AutomationId="issueDescription" />
+                    </Border>
+                    <Button Text="ส่งรายละเอียด" Clicked="OnIssueClicked" />
+                    <Label x:Name="IssueModalMessage" FontSize="12" TextColor="{StaticResource Error}" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+        <Grid x:Name="RevealOverlay" Grid.RowSpan="3" IsVisible="False"
+              BackgroundColor="White" ZIndex="7" RowDefinitions="Auto,*">
+            <Grid Padding="22,10" ColumnDefinitions="42,*">
+                <ImageButton Source="icon_back_ink.png" BackgroundColor="Transparent"
+                             Clicked="OnCloseRevealClicked"
+                             SemanticProperties.Description="ปิดข้อมูลส่วนตัว" />
+                <Label Grid.Column="1" Text="ข้อมูลส่งมอบของคุณ"
+                       FontSize="20" FontAttributes="Bold" VerticalOptions="Center" />
+            </Grid>
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout Padding="22,12,22,32" Spacing="14">
+                    <Label Text="เก็บข้อมูลนี้เป็นความลับ อย่าแชร์กับผู้อื่น"
+                           TextColor="{StaticResource Error}" />
+                    <Border Stroke="{StaticResource Outline}" StrokeShape="RoundRectangle 10"
+                            BackgroundColor="#F6F3FD" Padding="16">
+                        <Label x:Name="RevealedContent" FontSize="16"
+                               LineBreakMode="WordWrap" AutomationId="digitalDeliveryContent" />
+                    </Border>
+                    <Label x:Name="RevealDeadline" TextColor="{StaticResource Primary}" />
+                    <Button Text="ปิดข้อมูล" Clicked="OnCloseRevealClicked" />
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+    </Grid>
+</ContentPage>

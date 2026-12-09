@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Sure.Mobile.Controls.SureHeader"
+             BackgroundColor="{StaticResource Primary}">
+    <Grid Padding="22,0" ColumnDefinitions="Auto,*,Auto">
+        <Grid x:Name="Avatar" WidthRequest="42" HeightRequest="42" IsVisible="False"
+              VerticalOptions="Center" Margin="0,0,10,0">
+            <Border Stroke="#8680DB" StrokeThickness="1" StrokeShape="RoundRectangle 24"
+                    BackgroundColor="#594BC3" />
+            <Image Source="sure_logo_body.png" WidthRequest="27" HeightRequest="27" />
+            <Image Source="sure_logo_clasp.png" WidthRequest="27" HeightRequest="27" />
+        </Grid>
+        <ImageButton x:Name="BackButton" Source="icon_back_white.png" BackgroundColor="Transparent"
+                     WidthRequest="36" HeightRequest="36" Padding="6"
+                     VerticalOptions="Center" Clicked="OnBackClicked"
+                     SemanticProperties.Description="ย้อนกลับ" />
+        <Label x:Name="HeaderTitle" Grid.Column="1" TextColor="White" FontSize="19"
+               FontFamily="GoogleSansSureMedium" VerticalOptions="Center"
+               LineBreakMode="TailTruncation" />
+        <ImageButton x:Name="HelpButton" Grid.Column="2" Source="icon_help_white.png"
+                     IsVisible="False" BackgroundColor="Transparent" Padding="8"
+                     WidthRequest="42" HeightRequest="44" VerticalOptions="Center"
+                     SemanticProperties.Description="ความช่วยเหลือ" Clicked="OnHelpClicked" />
+        <HorizontalStackLayout x:Name="SellerControls" Grid.Column="2" Spacing="8"
+                              IsVisible="False" VerticalOptions="Center">
+            <Grid x:Name="SellerModeCard" WidthRequest="64" HeightRequest="40">
+                <Border Stroke="#33FFFFFF" StrokeThickness="1"
+                       StrokeShape="RoundRectangle 8" BackgroundColor="#14FFFFFF" />
+                <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center"
+                                      Spacing="5">
+                    <Label Text="ขาย" TextColor="White" FontSize="12"
+                          FontFamily="GoogleSansSureMedium" />
+                    <Label Text="⌄" TextColor="White" FontSize="15" />
+                </HorizontalStackLayout>
+                <Button x:Name="SellerModeButton" BackgroundColor="Transparent" Padding="0"
+                       Clicked="OnModeClicked"
+                       SemanticProperties.Description="โหมดขาย แตะเพื่อสลับ" />
+            </Grid>
+            <ImageButton Source="icon_bell_white.png" BackgroundColor="Transparent"
+                        Padding="8" WidthRequest="40" HeightRequest="40"
+                        SemanticProperties.Description="ดูรายการขายที่ต้องติดตาม"
+                        Clicked="OnNotificationsClicked" />
+        </HorizontalStackLayout>
+        <HorizontalStackLayout x:Name="BuyerControls" Grid.Column="2" Spacing="8"
+                              IsVisible="False" VerticalOptions="Center">
+            <Grid x:Name="BuyerModeCard" WidthRequest="64" HeightRequest="40">
+                <Border Stroke="#33FFFFFF" StrokeThickness="1"
+                       StrokeShape="RoundRectangle 8" BackgroundColor="#14FFFFFF" />
+                <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center"
+                                      Spacing="5">
+                    <Label Text="ซื้อ" TextColor="White" FontSize="12"
+                          FontFamily="GoogleSansSureMedium" />
+                    <Label Text="⌄" TextColor="White" FontSize="15" />
+                </HorizontalStackLayout>
+                <Button x:Name="BuyerModeButton" BackgroundColor="Transparent" Padding="0"
+                       Clicked="OnModeClicked"
+                       SemanticProperties.Description="โหมดซื้อ แตะเพื่อสลับ" />
+            </Grid>
+            <Grid WidthRequest="40" HeightRequest="40">
+                <Image Source="icon_bell_white.png" WidthRequest="22" HeightRequest="22" />
+                <Border x:Name="BuyerNoticeBadge" BackgroundColor="#F43B67"
+                       StrokeThickness="0" StrokeShape="RoundRectangle 8"
+                       HorizontalOptions="End" VerticalOptions="Start"
+                       Padding="3,0" IsVisible="False">
+                    <Label x:Name="BuyerNoticeCount" Text="0" TextColor="White"
+                          FontSize="9" />
+                </Border>
+                <Button x:Name="BuyerNotificationsButton" BackgroundColor="Transparent"
+                       Padding="0" Clicked="OnNotificationsClicked"
+                       SemanticProperties.Description="ดูแจ้งเตือนการส่งมอบ" />
+            </Grid>
+        </HorizontalStackLayout>
+        <Label x:Name="DevBanner" Grid.ColumnSpan="3" VerticalOptions="End"
+               HorizontalOptions="End" Text="DEV TEST · ไม่มีการชำระเงินจริง"
+               FontSize="9" TextColor="#EAE8FF" IsVisible="False" />
+    </Grid>
+</ContentView>

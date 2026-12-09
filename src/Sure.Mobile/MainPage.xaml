@@ -1,0 +1,546 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Sure.Mobile.Controls"
+             xmlns:pages="clr-namespace:Sure.Mobile.Pages"
+             x:Class="Sure.Mobile.MainPage"
+             Title="Sure"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource Primary}">
+    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="0">
+        <controls:SureHeader x:Name="PageHeader" HeightRequest="76" />
+        <Border x:Name="ContentFrame" Grid.Row="1" StrokeThickness="0"
+                StrokeShape="RoundRectangle 23,23,0,0"
+                BackgroundColor="White" Padding="0">
+            <ScrollView x:Name="PageScroll">
+                <VerticalStackLayout Spacing="0">
+                    <HorizontalStackLayout x:Name="LoadingStrip" Spacing="8" Padding="24,8"
+                                           IsVisible="False" HorizontalOptions="Center">
+                        <ActivityIndicator x:Name="LoadingSpinner" IsRunning="False"
+                                           IsVisible="False" WidthRequest="20" HeightRequest="20" />
+                        <Label x:Name="LoadingLabel" IsVisible="False"
+                               Style="{StaticResource SubtitleStyle}" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <Border x:Name="StartupPanel" IsVisible="True" StrokeThickness="0" Padding="25,24">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Sure" Style="{StaticResource AuthTitleStyle}" />
+                            <ActivityIndicator x:Name="StartupLoading" IsRunning="True"
+                                               HorizontalOptions="Start"
+                                               SemanticProperties.Description="กำลังเชื่อมต่อกับระบบ" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border x:Name="UnavailablePanel" IsVisible="False" StrokeThickness="0" Padding="25,24">
+                        <VerticalStackLayout Spacing="16">
+                            <Label Text="ยังเชื่อมต่อไม่ได้" Style="{StaticResource AuthTitleStyle}" />
+                            <Label x:Name="UnavailableMessage" Style="{StaticResource SubtitleStyle}" />
+                            <Button Text="ลองอีกครั้ง" Clicked="OnRetryClicked" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border x:Name="ModeChoicePanel" IsVisible="False" StrokeThickness="0"
+                            Padding="24,0" MinimumHeightRequest="590" BackgroundColor="White">
+                        <Grid RowDefinitions="*,Auto,*">
+                            <VerticalStackLayout Grid.Row="1" Spacing="12">
+                                <HorizontalStackLayout HorizontalOptions="Center" Spacing="9"
+                                                       Margin="0,0,0,30">
+                                    <Image Source="sure_mode_mark.png" WidthRequest="42"
+                                           HeightRequest="42" />
+                                    <Label Text="sure." FontSize="37" FontAttributes="Bold"
+                                           TextColor="#2B2444" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                                <Border x:Name="BuyerChoiceCard" HeightRequest="76" Padding="16,0"
+                                        Stroke="#E7E3F1" StrokeShape="RoundRectangle 10"
+                                        BackgroundColor="White" AutomationId="selectBuyerMode">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnBuyerChoiceTapped" />
+                                    </Border.GestureRecognizers>
+                                    <Grid ColumnDefinitions="42,*,18" ColumnSpacing="15">
+                                        <Border BackgroundColor="#F0ECFB" StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 10" HeightRequest="42"
+                                                WidthRequest="42" VerticalOptions="Center">
+                                            <Image Source="icon_bag_mode.png" WidthRequest="23"
+                                                   HeightRequest="23" />
+                                        </Border>
+                                        <Label Grid.Column="1" Text="ซื้อ" FontSize="18"
+                                               FontAttributes="Bold" VerticalOptions="Center" />
+                                        <Image Grid.Column="2" Source="icon_chevron.png"
+                                               WidthRequest="18" VerticalOptions="Center" />
+                                    </Grid>
+                                </Border>
+                                <Border x:Name="SellerChoiceCard" HeightRequest="76" Padding="16,0"
+                                        Stroke="#E7E3F1" StrokeShape="RoundRectangle 10"
+                                        BackgroundColor="White" AutomationId="selectSellerMode">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnSellerChoiceTapped" />
+                                    </Border.GestureRecognizers>
+                                    <Grid ColumnDefinitions="42,*,18" ColumnSpacing="15">
+                                        <Border BackgroundColor="#EDF6FC" StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 10" HeightRequest="42"
+                                                WidthRequest="42" VerticalOptions="Center">
+                                            <Image Source="icon_package_mode.png" WidthRequest="23"
+                                                   HeightRequest="23" />
+                                        </Border>
+                                        <Label Grid.Column="1" Text="ขาย" FontSize="18"
+                                               FontAttributes="Bold" VerticalOptions="Center" />
+                                        <Image Grid.Column="2" Source="icon_chevron.png"
+                                               WidthRequest="18" VerticalOptions="Center" />
+                                    </Grid>
+                                </Border>
+                                <Label Text="บัญชีเดียว ซื้อและขายได้" FontSize="12"
+                                       TextColor="{StaticResource Muted}"
+                                       HorizontalTextAlignment="Center" Margin="0,11,0,0" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                    <Border x:Name="PhonePanel" IsVisible="False" StrokeThickness="0" Padding="25,22">
+                        <VerticalStackLayout Spacing="0">
+                            <Label x:Name="PhoneTitle" Text="ยินดีต้อนรับกลับ"
+                                   Style="{StaticResource AuthTitleStyle}" />
+                            <Label x:Name="PhoneSubtitle" Text="เข้าสู่ระบบด้วยเบอร์โทร"
+                                   Style="{StaticResource SubtitleStyle}" Margin="0,6,0,0" />
+                            <Image Source="auth_phone_art.png" HeightRequest="150"
+                                   WidthRequest="202" Margin="0,11,0,18"
+                                   HorizontalOptions="Center" Aspect="AspectFit" />
+                            <Label Text="เบอร์โทรศัพท์" TextColor="{StaticResource Muted}" FontSize="14" />
+                            <Border Style="{StaticResource AuthFieldStyle}" Margin="0,7,0,0">
+                                <controls:SureFlatEntry x:Name="PhoneEntry" Placeholder="081 234 5678"
+                                       Keyboard="Telephone" MaxLength="16" AutomationId="phoneNumber"
+                                       SemanticProperties.Description="เบอร์โทรศัพท์ของคุณ" />
+                            </Border>
+                            <Button x:Name="RequestOtpButton" Text="รับรหัส OTP"
+                                    Clicked="OnRequestOtpClicked" Margin="0,22,0,0" />
+                            <Label x:Name="PrivacyLabel" IsVisible="False" />
+                            <Button Text="ความเป็นส่วนตัว" Clicked="OnOpenPrivacyClicked"
+                                    Style="{StaticResource TextButtonStyle}" Margin="0,8,0,0" />
+                            <HorizontalStackLayout HorizontalOptions="Center" Spacing="0"
+                                                   Margin="0,40,0,0">
+                                <Label x:Name="PhoneFooterLabel" Text="ยังไม่มีบัญชี?"
+                                       TextColor="{StaticResource Muted}" FontSize="14"
+                                       VerticalOptions="Center" />
+                                <Button x:Name="PhoneModeButton" Text="สมัครสมาชิก"
+                                        Style="{StaticResource TextButtonStyle}" Padding="8,0"
+                                        Clicked="OnPhoneModeClicked" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border x:Name="OtpPanel" IsVisible="False" StrokeThickness="0" Padding="25,22">
+                        <VerticalStackLayout Spacing="0">
+                            <Label Text="ยืนยันเบอร์โทร" Style="{StaticResource AuthTitleStyle}" />
+                            <Label Text="กรอกรหัส 6 หลัก" Style="{StaticResource SubtitleStyle}"
+                                   Margin="0,6,0,0" />
+                            <Grid ColumnDefinitions="*,Auto" Margin="0,10,0,18">
+                                <Label x:Name="OtpDestinationLabel" FontSize="18"
+                                       FontAttributes="Bold" VerticalOptions="Center" />
+                                <Button Grid.Column="1" Text="เปลี่ยนเบอร์" Clicked="OnChangePhoneClicked"
+                                        Style="{StaticResource TextButtonStyle}" />
+                            </Grid>
+                            <Border Style="{StaticResource AuthFieldStyle}" HeightRequest="65">
+                                <controls:SureFlatEntry x:Name="OtpEntry" Placeholder="0 0 0 0 0 0" Keyboard="Numeric"
+                                       FontSize="30" HorizontalTextAlignment="Center"
+                                       MaxLength="6" AutomationId="otpCode"
+                                       SemanticProperties.Description="รหัส OTP จากระบบ" />
+                            </Border>
+                            <Grid ColumnDefinitions="*,Auto" Margin="0,10,0,10">
+                                <Label x:Name="OtpExpiryLabel" Style="{StaticResource SubtitleStyle}"
+                                       VerticalOptions="Center" FontSize="13" />
+                                <Button x:Name="ResendButton" Grid.Column="1" Text="ส่งรหัสอีกครั้ง"
+                                        Clicked="OnResendClicked" Style="{StaticResource TextButtonStyle}"
+                                        IsEnabled="False" HorizontalOptions="End" FontSize="13" />
+                            </Grid>
+                            <Button x:Name="VerifyButton" Text="ยืนยัน"
+                                    Clicked="OnVerifyClicked" Margin="0,10,0,0" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border x:Name="RegistrationPanel" IsVisible="False" StrokeThickness="0" Padding="25,22">
+                        <VerticalStackLayout Spacing="0">
+                            <Label Text="อีกนิดเดียว" Style="{StaticResource AuthTitleStyle}" />
+                            <Label Text="ตั้งชื่อสำหรับบัญชีของคุณ"
+                                   Style="{StaticResource SubtitleStyle}" Margin="0,6,0,20" />
+                            <Label Text="ชื่อที่แสดง" TextColor="{StaticResource Muted}" FontSize="14" />
+                            <Border Style="{StaticResource AuthFieldStyle}" Margin="0,7,0,0">
+                                <controls:SureFlatEntry x:Name="DisplayNameEntry" Placeholder="ชื่อเล่นของคุณ"
+                                       AutomationId="displayName"
+                                       SemanticProperties.Description="ชื่อที่แสดงบน Sure" />
+                            </Border>
+                            <HorizontalStackLayout Spacing="6" Margin="0,16,0,0">
+                                <CheckBox x:Name="TermsCheckbox" AutomationId="acceptTerms" />
+                                <Label Text="ยอมรับ" VerticalOptions="Center" FontSize="14" />
+                                <Button Text="เงื่อนไขการใช้บริการ" Clicked="OnOpenTermsClicked"
+                                        Style="{StaticResource TextButtonStyle}" Padding="0" />
+                            </HorizontalStackLayout>
+                            <Label x:Name="TermsLabel" IsVisible="False" />
+                            <Button x:Name="RegisterButton" Text="สร้างบัญชี"
+                                    Clicked="OnRegisterClicked" Margin="0,16,0,0" />
+                            <Button Text="ความเป็นส่วนตัว" Clicked="OnOpenPrivacyClicked"
+                                    Style="{StaticResource TextButtonStyle}" Margin="0,12,0,0" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border x:Name="SuccessPanel" IsVisible="False" StrokeThickness="0" Padding="25,55">
+                        <VerticalStackLayout Spacing="8">
+                            <Image Source="auth_success_art.png" HeightRequest="216"
+                                   WidthRequest="250" HorizontalOptions="Center" Aspect="AspectFit"
+                                   Margin="0,10,0,15" />
+                            <Label Text="พร้อมใช้งานแล้ว" Style="{StaticResource AuthTitleStyle}"
+                                   HorizontalTextAlignment="Center" />
+                            <Label x:Name="SuccessNameLabel" FontAttributes="Bold" FontSize="17"
+                                   HorizontalTextAlignment="Center" Margin="0,8,0,0" />
+                            <Label x:Name="SuccessPhoneLabel" TextColor="{StaticResource Muted}"
+                                   FontSize="15" HorizontalTextAlignment="Center" />
+                            <Button Text="เริ่มใช้งาน" Clicked="OnStartUsingClicked"
+                                    Margin="0,20,0,0" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border x:Name="PolicyPanel" IsVisible="False" StrokeThickness="0" Padding="25,24">
+                        <VerticalStackLayout Spacing="16">
+                            <Label x:Name="PolicyTitleLabel" Style="{StaticResource AuthTitleStyle}" />
+                            <ActivityIndicator x:Name="PolicyLoading" IsVisible="False"
+                                               IsRunning="False" HorizontalOptions="Start"
+                                               SemanticProperties.Description="กำลังโหลดเนื้อหาเอกสาร" />
+                            <Label x:Name="PolicyContentLabel" FontSize="15" />
+                            <Button x:Name="PolicyBackButton" Text="กลับ"
+                                    Clicked="OnPolicyBackClicked" Style="{StaticResource SecondaryButtonStyle}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border x:Name="HomePanel" IsVisible="False" StrokeThickness="0" Padding="16,16,16,24">
+                        <VerticalStackLayout Spacing="0">
+                            <Label x:Name="WelcomeLabel" IsVisible="False" />
+                            <Label x:Name="MemberPhoneLabel" IsVisible="False" />
+                            <Label x:Name="SellerStatusLabel" IsVisible="False" />
+                            <Grid HeightRequest="160">
+                                <Border BackgroundColor="{StaticResource AccentCoral}" StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 12" Margin="16,12,16,0" />
+                                <Border BackgroundColor="{StaticResource CardNavy}" StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 12" HeightRequest="151"
+                                        VerticalOptions="Start" Padding="0">
+                                    <Grid>
+                                        <Image Source="seller_balance_art.png" Aspect="Fill"
+                                               HorizontalOptions="Fill" VerticalOptions="Fill" />
+                                        <VerticalStackLayout Padding="19,17" Spacing="3">
+                                            <Label Text="ยอดรอรับ" TextColor="White" FontSize="13" />
+                                            <HorizontalStackLayout Spacing="10" HeightRequest="47">
+                                                <Label x:Name="BalanceAmountLabel" Text="—"
+                                                       TextColor="White" FontSize="30" FontAttributes="Bold"
+                                                       VerticalOptions="Center" />
+                                                <ActivityIndicator x:Name="BalanceAmountLoading"
+                                                                   IsVisible="False" IsRunning="False"
+                                                                   Color="White" WidthRequest="23"
+                                                                   HeightRequest="23" VerticalOptions="Center"
+                                                                   SemanticProperties.Description="กำลังโหลดจำนวนเงิน" />
+                                            </HorizontalStackLayout>
+                                            <Label x:Name="BalanceCountLabel" TextColor="White"
+                                                   FontSize="11" Margin="0,8,0,0" />
+                                        </VerticalStackLayout>
+                                        <Label x:Name="SellerDemoBadge" Text="ตัวอย่าง"
+                                               IsVisible="False" FontSize="10" TextColor="White"
+                                               BackgroundColor="#4EB4FF" Padding="8,4"
+                                               HorizontalOptions="End" VerticalOptions="Start"
+                                               Margin="0,14,14,0" />
+                                        <Label Text="sure." TextColor="White" FontSize="24"
+                                               FontAttributes="Bold" HorizontalOptions="End"
+                                               VerticalOptions="End" Margin="0,0,17,14" />
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8" Margin="0,18,0,18">
+                                <Border x:Name="CreateShortcutTile"
+                                        Style="{StaticResource ShortcutTileStyle}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnProductsTapped" />
+                                    </Border.GestureRecognizers>
+                                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
+                                        <Image Source="icon_create.png" WidthRequest="27"
+                                               HeightRequest="27" HorizontalOptions="Center" />
+                                        <Label Text="สร้างลิงก์ขาย" FontSize="11" HorizontalTextAlignment="Center" />
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border x:Name="OrdersShortcutTile" Grid.Column="1"
+                                        Style="{StaticResource ShortcutTileStyle}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnSellerOrdersTapped" />
+                                    </Border.GestureRecognizers>
+                                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
+                                        <Image Source="icon_package_coral.png" WidthRequest="27"
+                                               HeightRequest="27" HorizontalOptions="Center" />
+                                        <Label Text="รายการขาย" FontSize="11"
+                                               HorizontalTextAlignment="Center" />
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border x:Name="BankShortcutTile" Grid.Column="2"
+                                        Style="{StaticResource ShortcutTileStyle}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnAccountTapped" />
+                                    </Border.GestureRecognizers>
+                                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
+                                        <Image Source="icon_bank_blue.png" WidthRequest="27"
+                                               HeightRequest="27" HorizontalOptions="Center" />
+                                        <Label Text="บัญชีรับเงิน" FontSize="11" HorizontalTextAlignment="Center" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </Grid>
+                            <Grid x:Name="SellingHeader" ColumnDefinitions="*,Auto"
+                                  Margin="0,0,0,12" IsVisible="False">
+                                <Label Text="กำลังขาย" FontAttributes="Bold" FontSize="14"
+                                       VerticalOptions="Center" />
+                                <Button Text="ดูรายการ" Grid.Column="1" Clicked="OnProductsClicked"
+                                        Style="{StaticResource TextButtonStyle}" />
+                            </Grid>
+                            <Border x:Name="ProductPreviewCard" IsVisible="False"
+                                    Stroke="{StaticResource Outline}" StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 12" BackgroundColor="White"
+                                    Padding="0" Margin="0,0,0,12">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnSellerPreviewTapped" />
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout Spacing="0">
+                                    <Grid x:Name="ProductPreviewVisual" HeightRequest="150"
+                                          BackgroundColor="{StaticResource SoftIndigo}">
+                                        <Image x:Name="ProductPreviewImage" Aspect="AspectFit"
+                                               IsVisible="False" />
+                                        <Image x:Name="DigitalPreviewIcon" Source="icon_gamepad_buyer.png"
+                                               IsVisible="False" WidthRequest="46" HeightRequest="46"
+                                               HorizontalOptions="Center" VerticalOptions="Center" />
+                                        <Label x:Name="ProductPreviewEmpty" Text="ยังไม่มีสินค้าที่กำลังขาย"
+                                               VerticalOptions="Center" HorizontalOptions="Center"
+                                               TextColor="{StaticResource Muted}" FontSize="14" />
+                                        <Button x:Name="PreviewRetryButton" Text="ลองโหลดรูปอีกครั้ง"
+                                                IsVisible="False" Clicked="OnRefreshClicked"
+                                                Style="{StaticResource TextButtonStyle}"
+                                                HorizontalOptions="Center" VerticalOptions="Center"
+                                                Margin="0,56,0,0" />
+                                        <Border x:Name="ProductPreviewStatus" IsVisible="False"
+                                                StrokeThickness="0" StrokeShape="RoundRectangle 6"
+                                                BackgroundColor="White" Padding="8,4"
+                                                HorizontalOptions="Start" VerticalOptions="End"
+                                                Margin="12,0,0,12">
+                                            <Label x:Name="ProductPreviewStatusLabel" Text="กำลังขาย" FontSize="12"
+                                                   TextColor="{StaticResource Primary}" />
+                                        </Border>
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" Padding="12,10">
+                                        <Label x:Name="ProductPreviewTitle" Text="สร้างสินค้าหรือดูรายการของคุณ"
+                                               FontSize="12" LineBreakMode="TailTruncation" />
+                                        <Label x:Name="ProductPreviewPrice" Grid.Column="1"
+                                               TextColor="{StaticResource Primary}" FontSize="12" />
+                                        <Label x:Name="ProductPreviewNumber" Grid.Row="1" Grid.ColumnSpan="2"
+                                               TextColor="{StaticResource Muted}" FontSize="11"
+                                               IsVisible="False" />
+                                    </Grid>
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border x:Name="SellerChecklistPrompt" IsVisible="False"
+                                    StrokeThickness="0" StrokeShape="RoundRectangle 12"
+                                    BackgroundColor="White" Margin="0,4,0,0" HeightRequest="60">
+                                <Grid ColumnDefinitions="36,*,16" ColumnSpacing="10"
+                                      Padding="12,0">
+                                    <Image Source="icon_shield_check.png" WidthRequest="20"
+                                           HeightRequest="20" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" Text="ยืนยันผู้ขาย" FontSize="12"
+                                           VerticalOptions="Center"
+                                           TextColor="{StaticResource Muted}" />
+                                    <Image Grid.Column="2" Source="icon_chevron.png"
+                                           WidthRequest="16" HeightRequest="16"
+                                           VerticalOptions="Center" />
+                                    <Button Grid.ColumnSpan="3" BackgroundColor="Transparent"
+                                            Clicked="OnAccountClicked"
+                                            SemanticProperties.Description="ตรวจสอบสถานะผู้ขาย"
+                                            Padding="0" />
+                                </Grid>
+                            </Border>
+                            <Border x:Name="EmptySellingCard" IsVisible="False"
+                                    StrokeThickness="0" StrokeShape="RoundRectangle 14"
+                                    BackgroundColor="#F4F2FA" HeightRequest="180"
+                                    Padding="20">
+                                <VerticalStackLayout HorizontalOptions="Center"
+                                                     VerticalOptions="Center" Spacing="12">
+                                    <Image Source="icon_package_empty.png" WidthRequest="48"
+                                           HeightRequest="48" HorizontalOptions="Center" />
+                                    <Label Text="ยังไม่มีรายการขาย" FontSize="16"
+                                           TextColor="{StaticResource Muted}"
+                                           HorizontalTextAlignment="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <VerticalStackLayout x:Name="HomeSalesError" IsVisible="False"
+                                                 Spacing="12">
+                                <Label x:Name="HomeSalesErrorLabel"
+                                       Style="{StaticResource SubtitleStyle}" FontSize="13" />
+                                <Button Text="ลองโหลดอีกครั้ง" Clicked="OnRefreshClicked"
+                                        Style="{StaticResource SecondaryButtonStyle}" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout x:Name="SecondaryHomeContent" IsVisible="False"
+                                                 Spacing="0">
+                                <Label x:Name="DashboardMessage" Style="{StaticResource SubtitleStyle}"
+                                       FontSize="12" />
+                                <VerticalStackLayout x:Name="DashboardPanel" IsVisible="False" Spacing="5">
+                                    <Label x:Name="PendingAmountLabel" FontSize="13" />
+                                    <Label x:Name="HeldAmountLabel" FontSize="13" />
+                                    <Label x:Name="PayoutAmountLabel" FontSize="13" />
+                                    <Label x:Name="OrdersCountLabel" FontSize="13" />
+                                    <Label Text="รายการล่าสุด" FontAttributes="Bold" />
+                                    <Label x:Name="EmptyOrdersLabel" Text="ยังไม่มีรายการในภาพรวม"
+                                           Style="{StaticResource SubtitleStyle}" IsVisible="False" />
+                                    <VerticalStackLayout x:Name="LatestOrdersPanel" Spacing="6" />
+                                </VerticalStackLayout>
+                                <Button x:Name="RefreshButton" Text="อัปเดตภาพรวม"
+                                        Clicked="OnRefreshClicked" Style="{StaticResource SecondaryButtonStyle}"
+                                        Margin="0,12,0,0" />
+                                <Button Text="คำสั่งซื้อ / ขายของฉัน" Clicked="OnOrdersClicked"
+                                        AutomationId="openOrders" Style="{StaticResource SecondaryButtonStyle}"
+                                        Margin="0,8,0,0" />
+                                <Button x:Name="LogoutButton" Text="ออกจากระบบ" Clicked="OnLogoutClicked"
+                                        Style="{StaticResource TextButtonStyle}" Margin="0,8,0,0" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border x:Name="BuyerHomePanel" IsVisible="False" StrokeThickness="0"
+                            Padding="16,19,16,24">
+                        <VerticalStackLayout Spacing="12">
+                            <VerticalStackLayout Spacing="1">
+                                <Label Text="รายการซื้อของคุณ" FontSize="17" FontAttributes="Bold"
+                                      TextColor="#2B2444" />
+                                <Label Text="ติดตามได้ในที่เดียว" FontSize="12"
+                                      TextColor="{StaticResource Muted}" />
+                            </VerticalStackLayout>
+                            <Label x:Name="BuyerHomeMessage" Style="{StaticResource SubtitleStyle}" />
+                            <Grid x:Name="BuyerStatusGrid" ColumnDefinitions="*,*,*"
+                                  ColumnSpacing="7" IsVisible="False" Margin="0,0,0,6">
+                                <Border BackgroundColor="#F8F7FC" StrokeThickness="0"
+                                       StrokeShape="RoundRectangle 8" Padding="8,10"
+                                       HeightRequest="77">
+                                    <VerticalStackLayout Spacing="4" VerticalOptions="Center"
+                                                        HorizontalOptions="Center">
+                                       <HorizontalStackLayout Spacing="7" HorizontalOptions="Center">
+                                           <Image Source="icon_truck_buyer.png" WidthRequest="16"
+                                                  HeightRequest="16" VerticalOptions="Center" />
+                                           <Label x:Name="BuyerAwaitingLabel" Text="—" FontSize="23"
+                                                  TextColor="#126EAA" FontAttributes="Bold" />
+                                           <ActivityIndicator x:Name="BuyerAwaitingLoading"
+                                                              IsVisible="False" IsRunning="False"
+                                                              Color="#126EAA" WidthRequest="16"
+                                                              HeightRequest="16" VerticalOptions="Center"
+                                                              SemanticProperties.Description="กำลังโหลดจำนวนรายการรอรับสินค้า" />
+                                       </HorizontalStackLayout>
+                                       <Label Text="รอรับสินค้า" FontSize="11"
+                                              HorizontalTextAlignment="Center"
+                                              TextColor="{StaticResource Muted}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Column="1" BackgroundColor="#F8F7FC"
+                                       StrokeThickness="0" StrokeShape="RoundRectangle 8"
+                                       Padding="8,10" HeightRequest="77">
+                                    <VerticalStackLayout Spacing="4" VerticalOptions="Center"
+                                                        HorizontalOptions="Center">
+                                       <HorizontalStackLayout Spacing="7" HorizontalOptions="Center">
+                                           <Image Source="icon_package_check_buyer.png" WidthRequest="16"
+                                                  HeightRequest="16" VerticalOptions="Center" />
+                                           <Label x:Name="BuyerInspectionLabel" Text="—" FontSize="23"
+                                                  TextColor="{StaticResource Primary}" FontAttributes="Bold" />
+                                           <ActivityIndicator x:Name="BuyerInspectionLoading"
+                                                              IsVisible="False" IsRunning="False"
+                                                              Color="{StaticResource Primary}" WidthRequest="16"
+                                                              HeightRequest="16" VerticalOptions="Center"
+                                                              SemanticProperties.Description="กำลังโหลดจำนวนรายการรอตรวจรับ" />
+                                       </HorizontalStackLayout>
+                                       <Label Text="รอตรวจรับ" FontSize="11"
+                                              HorizontalTextAlignment="Center"
+                                              TextColor="{StaticResource Muted}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Column="2" BackgroundColor="#F8F7FC"
+                                       StrokeThickness="0" StrokeShape="RoundRectangle 8"
+                                       Padding="8,10" HeightRequest="77">
+                                    <VerticalStackLayout Spacing="4" VerticalOptions="Center"
+                                                        HorizontalOptions="Center">
+                                       <HorizontalStackLayout Spacing="7" HorizontalOptions="Center">
+                                           <Image Source="icon_issue_buyer.png" WidthRequest="16"
+                                                  HeightRequest="16" VerticalOptions="Center" />
+                                           <Label x:Name="BuyerIssueLabel" Text="—" FontSize="23"
+                                                  TextColor="{StaticResource Error}" FontAttributes="Bold" />
+                                           <ActivityIndicator x:Name="BuyerIssueLoading"
+                                                              IsVisible="False" IsRunning="False"
+                                                              Color="{StaticResource Error}" WidthRequest="16"
+                                                              HeightRequest="16" VerticalOptions="Center"
+                                                              SemanticProperties.Description="กำลังโหลดจำนวนเรื่องแจ้งปัญหา" />
+                                       </HorizontalStackLayout>
+                                       <Label Text="แจ้งปัญหา" FontSize="11"
+                                              HorizontalTextAlignment="Center"
+                                              TextColor="{StaticResource Muted}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </Grid>
+                            <Border x:Name="DigitalReadyNotice" IsVisible="False" Margin="0,0,0,8"
+                                    BackgroundColor="#F6F3FE" Stroke="#DED8F2"
+                                    StrokeShape="RoundRectangle 9" Padding="12,11">
+                                <Grid ColumnDefinitions="34,*,17" ColumnSpacing="10"
+                                     MinimumHeightRequest="44">
+                                    <Border BackgroundColor="#E9E3FA" StrokeThickness="0"
+                                           StrokeShape="RoundRectangle 8">
+                                       <Image Source="icon_key_buyer.png" WidthRequest="18"
+                                              HeightRequest="18" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center"
+                                                        Spacing="1">
+                                       <Label x:Name="DigitalReadyTitle" FontSize="12"
+                                              FontAttributes="Bold" TextColor="#3A2DA8" />
+                                       <Label Text="เปิดดูข้อมูลส่งมอบ" FontSize="11"
+                                              TextColor="#695B88" />
+                                    </VerticalStackLayout>
+                                    <Image Grid.Column="2" Source="icon_chevron.png"
+                                          WidthRequest="17" HeightRequest="17"
+                                          VerticalOptions="Center" />
+                                    <Button x:Name="DigitalReadyButton" Grid.ColumnSpan="3"
+                                           Clicked="OnDigitalReadyClicked"
+                                           BackgroundColor="Transparent" Padding="0"
+                                           SemanticProperties.Description="เปิดดูรายการสินค้าดิจิทัลพร้อมรับ" />
+                                </Grid>
+                            </Border>
+                            <Grid ColumnDefinitions="*,Auto" Margin="0,9,0,0">
+                                <Label Text="รายการล่าสุด" FontSize="16"
+                                      FontAttributes="Bold" TextColor="#2B2444"
+                                      VerticalOptions="Center" />
+                                <Button Grid.Column="1" Text="ดูทั้งหมด" Clicked="OnOrdersClicked"
+                                       Style="{StaticResource TextButtonStyle}" />
+                            </Grid>
+                            <VerticalStackLayout x:Name="BuyerLatestOrders" Spacing="7" />
+                            <Border x:Name="BuyerEmptyOrders" IsVisible="False"
+                                    BackgroundColor="#F8F7FC" StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 10" Padding="10,30">
+                                <VerticalStackLayout Spacing="7" HorizontalOptions="Center">
+                                    <Image Source="icon_package_empty.png" WidthRequest="37"
+                                          HeightRequest="37" />
+                                    <Label Text="ยังไม่มีรายการซื้อ" FontAttributes="Bold"
+                                          HorizontalTextAlignment="Center" />
+                                    <Label Text="รายการที่ชำระแล้วจะอยู่ที่นี่"
+                                          TextColor="{StaticResource Muted}" FontSize="12" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <Button x:Name="BuyerRetryButton" Text="ลองโหลดอีกครั้ง"
+                                    IsVisible="False" Clicked="OnRefreshClicked"
+                                    Style="{StaticResource TextButtonStyle}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <pages:AccountPage x:Name="AccountView" IsVisible="False" />
+                    <Label x:Name="ErrorLabel" IsVisible="False" TextColor="{StaticResource Error}"
+                           FontSize="15" AutomationId="errorMessage" Margin="25,8,25,20" />
+                </VerticalStackLayout>
+            </ScrollView>
+        </Border>
+        <Grid x:Name="AccountAvatar" Grid.Row="1" ZIndex="2"
+              HeightRequest="70" WidthRequest="70" HorizontalOptions="Center"
+              VerticalOptions="Start" Margin="0,-28,0,0" IsVisible="False">
+            <Border Stroke="White" StrokeThickness="5" StrokeShape="RoundRectangle 44"
+                    BackgroundColor="{StaticResource SoftIndigo}" />
+            <Image Source="sure_logo_body_purple.png" WidthRequest="46" HeightRequest="46" />
+            <Image Source="sure_logo_clasp.png" WidthRequest="46" HeightRequest="46" />
+        </Grid>
+        <controls:SureBottomNavigation x:Name="BottomNavigation" Grid.Row="2" IsVisible="False" />
+    </Grid>
+</ContentPage>

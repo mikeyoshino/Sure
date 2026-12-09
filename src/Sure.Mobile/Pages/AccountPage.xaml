@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Sure.Mobile.Pages.AccountPage">
+    <VerticalStackLayout Padding="20,0,20,28" Spacing="16">
+        <BoxView HeightRequest="27" Opacity="0" />
+        <Label x:Name="AccountNameLabel" TextColor="{StaticResource Primary}" FontSize="20"
+               FontFamily="GoogleSansSureSemibold" HorizontalTextAlignment="Center" />
+        <Label x:Name="AccountPhoneLabel" TextColor="{StaticResource Muted}" FontSize="15"
+               HorizontalTextAlignment="Center" Margin="0,-12,0,0" />
+        <HorizontalStackLayout Spacing="3" HorizontalOptions="Center" Margin="0,-8,0,6">
+            <Image Source="icon_badge_check.png" WidthRequest="15" HeightRequest="15" />
+            <Label Text="ยืนยันเบอร์โทรแล้ว" TextColor="{StaticResource Primary}" FontSize="13" />
+        </HorizontalStackLayout>
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+            <Button x:Name="ProfileTab" Text="โปรไฟล์" Clicked="OnProfileClicked"
+                    HeightRequest="46" FontFamily="GoogleSansSureMedium"
+                    FontAttributes="None" FontSize="13" />
+            <Button x:Name="BankTab" Grid.Column="1" Text="บัญชีรับเงิน"
+                    Clicked="OnBankClicked" HeightRequest="46"
+                    FontFamily="GoogleSansSureMedium" FontAttributes="None" FontSize="13" />
+        </Grid>
+        <Border x:Name="ProfileSection" StrokeThickness="0" StrokeShape="RoundRectangle 14"
+                BackgroundColor="White" Padding="12,4" Margin="0,4,0,18">
+            <VerticalStackLayout Spacing="0">
+                <Grid ColumnDefinitions="*,Auto" Padding="0,14">
+                    <Label Text="ชื่อที่แสดง" TextColor="{StaticResource Muted}" FontSize="14" />
+                    <Label x:Name="ProfileNameLabel" Grid.Column="1" FontSize="14" />
+                </Grid>
+                <BoxView BackgroundColor="{StaticResource Outline}" HeightRequest="1" />
+                <Grid ColumnDefinitions="*,Auto" Padding="0,14">
+                    <Label Text="เบอร์โทรศัพท์" TextColor="{StaticResource Muted}" FontSize="14" />
+                    <Label x:Name="ProfilePhoneLabel" Grid.Column="1" FontSize="14" />
+                </Grid>
+                <BoxView BackgroundColor="{StaticResource Outline}" HeightRequest="1" />
+                <Grid ColumnDefinitions="*,Auto" Padding="0,14">
+                    <Label Text="สถานะผู้ขาย" TextColor="{StaticResource Muted}" FontSize="14" />
+                    <Label x:Name="SellerReadinessLabel" Grid.Column="1" TextColor="{StaticResource Primary}"
+                           FontSize="14" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+        <Border x:Name="BankSection" StrokeThickness="0" StrokeShape="RoundRectangle 14"
+                BackgroundColor="White" Padding="18" IsVisible="False">
+            <VerticalStackLayout Spacing="14" HorizontalOptions="Fill">
+                <Image Source="icon_bank.png" WidthRequest="42" HeightRequest="42"
+                       HorizontalOptions="Center" />
+                <Label x:Name="BankAccountLast4Label" Text="ยังไม่มีบัญชีรับเงิน"
+                       FontSize="19" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                <Label x:Name="BankReadinessLabel" TextColor="{StaticResource Muted}"
+                       FontSize="14" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </Border>
+        <VerticalStackLayout Spacing="0" Margin="0,10,0,0">
+            <Grid x:Name="TermsRow" ColumnDefinitions="36,*,24" HeightRequest="60">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnTermsClicked" />
+                </Grid.GestureRecognizers>
+                <Image Source="icon_file.png" WidthRequest="23" HeightRequest="23"
+                       VerticalOptions="Center" />
+                <Label Grid.Column="1" Text="เงื่อนไขการใช้บริการ" FontSize="15" VerticalOptions="Center" />
+                <Image Grid.Column="2" Source="icon_chevron.png" WidthRequest="20" HeightRequest="20"
+                       VerticalOptions="Center" HorizontalOptions="End" />
+            </Grid>
+            <BoxView BackgroundColor="{StaticResource Outline}" HeightRequest="1" />
+            <Grid x:Name="PrivacyRow" ColumnDefinitions="36,*,24" HeightRequest="60">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnPrivacyClicked" />
+                </Grid.GestureRecognizers>
+                <Image Source="icon_shield.png" WidthRequest="23" HeightRequest="23"
+                       VerticalOptions="Center" />
+                <Label Grid.Column="1" Text="ความเป็นส่วนตัว" FontSize="15" VerticalOptions="Center" />
+                <Image Grid.Column="2" Source="icon_chevron.png" WidthRequest="20" HeightRequest="20"
+                       VerticalOptions="Center" HorizontalOptions="End" />
+            </Grid>
+            <BoxView BackgroundColor="{StaticResource Outline}" HeightRequest="1" />
+            <Grid x:Name="HelpRow" ColumnDefinitions="36,*,24" HeightRequest="60">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnHelpClicked" />
+                </Grid.GestureRecognizers>
+                <Image Source="icon_help.png" WidthRequest="23" HeightRequest="23"
+                       VerticalOptions="Center" />
+                <Label Grid.Column="1" Text="ความช่วยเหลือ" FontSize="15" VerticalOptions="Center" />
+                <Image Grid.Column="2" Source="icon_chevron.png" WidthRequest="20" HeightRequest="20"
+                       VerticalOptions="Center" HorizontalOptions="End" />
+            </Grid>
+        </VerticalStackLayout>
+        <Button Text="ออกจากระบบ" Clicked="OnLogoutClicked"
+                Style="{StaticResource SecondaryButtonStyle}" />
+    </VerticalStackLayout>
+</ContentView>
